@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookVerse – Online Bookstore</title>
+  <meta name="description"
+    content="Discover and buy your next favourite book at BookVerse. Browse thousands of titles across every genre.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <span class="logo-icon">📚</span> BookVerse
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="cart.html" class="nav-link">Cart</a></li>
+      <li><a href="orders.html" class="nav-link">Orders</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="cart.html" class="cart-badge-btn" id="nav-cart-link">
+        🛒 Cart <span class="cart-count" id="nav-cart-count">0</span>
+      </a>
+      <span id="nav-user-name" style="color:var(--text-secondary);font-size:0.9rem"></span>
+      <button id="nav-logout-btn" class="btn-nav-login" style="display:none">Logout</button>
+      <a href="login.html" id="nav-login-btn" class="btn-nav-login">Login</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-eyebrow">✨ New arrivals every week</div>
+    <h1>Discover Your Next<br>Favourite Book</h1>
+    <p>Browse thousands of titles across every genre — from timeless classics to modern bestsellers.</p>
+    <div class="search-wrap">
+      <input id="search-input" type="text" placeholder="Search by title or author…" autocomplete="off">
+      <button id="search-btn" class="btn-search" aria-label="Search">🔍</button>
+    </div>
+  </section>
+
+  <!-- ── Books Section ───────────────────────────────────────── -->
+  <main class="section">
+    <div class="section-header">
+      <h2 class="section-title">Our <span>Collection</span></h2>
+      <span id="book-count" style="color:var(--text-muted);font-size:0.9rem"></span>
+    </div>
+
+    <!-- Category Pills -->
+    <div id="category-pills" class="category-pills" style="margin-bottom:2rem"></div>
+
+    <!-- Books Grid -->
+    <div id="books-grid" class="books-grid"></div>
+  </main>
+
+  <!-- ── Footer ──────────────────────────────────────────────── -->
+  <footer>
+    <p>© 2025 <strong>BookVerse</strong> Online book store</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

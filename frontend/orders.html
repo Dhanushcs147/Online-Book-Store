@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders – BookVerse</title>
+  <meta name="description" content="View your order history and track your purchases.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand"><span class="logo-icon">📚</span> BookVerse</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="cart.html" class="nav-link">Cart</a></li>
+      <li><a href="orders.html" class="nav-link active">Orders</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="cart.html" class="cart-badge-btn">
+        🛒 Cart <span class="cart-count" id="nav-cart-count">0</span>
+      </a>
+      <span id="nav-user-name" style="color:var(--text-secondary);font-size:0.9rem"></span>
+      <button id="nav-logout-btn" class="btn-nav-login" style="display:none">Logout</button>
+      <a href="login.html" id="nav-login-btn" class="btn-nav-login">Login</a>
+    </div>
+  </nav>
+
+  <!-- ── Orders Content ────────────────────────────────────────── -->
+  <main class="section">
+    <div class="section-header">
+      <h1 class="section-title">My <span>Orders</span></h1>
+    </div>
+
+    <div id="orders-list">
+      <div class="loader-wrap">
+        <div class="loader"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 <strong>BookVerse</strong> · Online Book Store</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+
+</html>

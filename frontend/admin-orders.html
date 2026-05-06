@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – BookVerse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand"><span class="logo-icon">📚</span> BookVerse Admin</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Storefront</a></li>
+      <li><a href="admin-orders.html" class="nav-link active">Manage Orders</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <span id="nav-user-name" style="color:var(--text-secondary);font-size:0.9rem"></span>
+      <button id="nav-logout-btn" class="btn-nav-login">Logout</button>
+    </div>
+  </nav>
+
+  <main class="section">
+    <div class="section-header">
+      <h1 class="section-title">All <span>Customer Orders</span></h1>
+      <p style="color:var(--text-muted)">View and process orders for delivery</p>
+    </div>
+
+    <div id="admin-orders-list">
+      <div class="loader-wrap"><div class="loader"></div></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 <strong>BookVerse</strong> · Admin Control Panel</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin-orders.js"></script>
+</body>
+</html>

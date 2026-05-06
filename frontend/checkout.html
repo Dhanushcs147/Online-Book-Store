@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout – BookVerse</title>
+  <meta name="description" content="Complete your order securely.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand"><span class="logo-icon">📚</span> BookVerse</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="cart.html" class="nav-link">Cart</a></li>
+      <li><a href="orders.html" class="nav-link">Orders</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <span id="nav-user-name" style="color:var(--text-secondary);font-size:0.9rem"></span>
+      <button id="nav-logout-btn" class="btn-nav-login" style="display:none">Logout</button>
+      <a href="login.html" id="nav-login-btn" class="btn-nav-login">Login</a>
+    </div>
+  </nav>
+
+  <div id="checkout-page">
+    <main class="section">
+      <div class="section-header" style="margin-bottom:2rem">
+        <h1 class="section-title">Check<span>out</span></h1>
+        <a href="cart.html" class="btn btn-outline btn-sm">← Back to Cart</a>
+      </div>
+
+      <div class="checkout-layout">
+        <!-- Shipping Form -->
+        <div class="checkout-card">
+          <h2>🚚 Shipping Information</h2>
+          <form id="checkout-form">
+            <div class="form-group">
+              <label class="form-label" for="shipping-name">Full Name *</label>
+              <input id="shipping-name" type="text" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="shipping-email">Email Address *</label>
+              <input id="shipping-email" type="email" class="form-control" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="shipping-phone">Phone Number</label>
+              <input id="shipping-phone" type="tel" class="form-control" placeholder="+91 000 000 0000">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="shipping-address">Delivery Address *</label>
+              <textarea id="shipping-address" class="form-control" rows="3" placeholder="123 Main St, City, State, ZIP"
+                required></textarea>
+            </div>
+
+            <!-- Payment Selection -->
+            <h2 style="margin-top:1.5rem;margin-bottom:1rem">💳 Payment Method</h2>
+            <div class="payment-options" style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.5rem">
+              <label class="payment-option">
+                <input type="radio" name="payment-method" value="CASH_ON_DELIVERY" checked>
+                <div class="option-content">
+                  <span class="option-icon">💵</span>
+                  <div>
+                    <div class="option-title">Cash on Delivery</div>
+                    <div class="option-desc">Pay when your books arrive</div>
+                  </div>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment-method" value="ONLINE_PAYMENT">
+                <div class="option-content">
+                  <span class="option-icon">💳</span>
+                  <div>
+                    <div class="option-title">Online Payment</div>
+                    <div class="option-desc">Pay securely via UPI</div>
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <!-- UPI QR Section (Initially Hidden) -->
+            <div id="upi-details"
+              style="display:none; margin-top: 1.5rem; padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px dashed var(--accent); text-align: center;">
+              <h4 style="margin-bottom: 1rem; color: var(--accent-light)">Scan to Pay via UPI</h4>
+              <div id="upi-qr-container"
+                style="background: white; padding: 10px; display: inline-block; border-radius: 8px; margin-bottom: 1rem;">
+                <img id="upi-qr-img" src="" alt="UPI QR Code" style="display: block; width: 180px; height: 180px;">
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Please scan the QR code
+                above and enter the Transaction ID below after payment.</p>
+              <div class="form-group" style="max-width: 300px; margin: 0 auto; text-align: left;">
+                <label class="form-label">Transaction ID *</label>
+                <input type="text" id="upi-txn-id" class="form-control" placeholder="e.g. 1234567890">
+              </div>
+            </div>
+
+            <button id="place-order-btn" type="submit" class="btn btn-success" style="width:100%;font-size:1rem">
+              ✅ Place Order
+            </button>
+          </form>
+        </div>
+
+        <!-- Order Preview -->
+        <div>
+          <div id="order-preview" class="order-summary">
+            <div class="loader-wrap">
+              <div class="loader"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2025 <strong>BookVerse</strong> · Online Book Store</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+
+</html>
